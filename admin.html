@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Relax Thai Massage 5</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { bark: '#8B6F47', soil: '#5C4033', earth: '#C4A882', cream: '#F5F0E8', sand: '#E8DCC8' } } }
+    }
+  </script>
+  <style>[x-cloak]{display:none!important}</style>
+</head>
+<body class="bg-gray-100 min-h-screen" x-data="admin()">
+
+<!-- ═══════════════════════════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════════════════════════ -->
+<div x-show="!loggedIn" x-cloak class="min-h-screen flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-lg w-full max-w-sm p-10">
+    <div class="flex items-center justify-center gap-3 mb-8">
+      <svg class="w-8 h-8 text-bark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22V14"/><path d="M12 14C10 10 5 10 4 12C5 17 9 18 12 18"/>
+        <path d="M12 14C14 10 19 10 20 12C19 17 15 18 12 18"/>
+        <path d="M12 14C12 14 9.5 8 12 3C14.5 8 12 14 12 14"/>
+      </svg>
+      <div>
+        <div class="font-bold text-soil text-base leading-tight">Relax Thai Massage 5</div>
+        <div class="text-gray-400 text-xs">Admin Access Only</div>
+      </div>
+    </div>
+    <form @submit.prevent="login()" class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1.5">Password</label>
+        <input x-model="passwordInput" type="password" placeholder="Enter admin password" autofocus
+               class="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-bark focus:ring-1 focus:ring-bark/30">
+      </div>
+      <p x-show="loginError" x-text="loginError" class="text-red-500 text-xs text-center"></p>
+      <button type="submit" class="w-full bg-bark hover:bg-soil text-white py-3 rounded-lg text-sm font-semibold transition-colors">
+        Sign In
+      </button>
+    </form>
+    <p class="text-center text-xs text-gray-300 mt-6">Default: <code class="bg-gray-100 text-gray-400 px-1.5 py-0.5 rounded">admin1234</code></p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     DASHBOARD
+═══════════════════════════════════════════════════════════ -->
+<div x-show="loggedIn" x-cloak class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-soil text-white px-6 py-3.5 flex items-center justify-between shadow sticky top-0 z-50">
+    <div class="flex items-center gap-3">
+      <svg class="w-5 h-5 text-earth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22V14"/><path d="M12 14C10 10 5 10 4 12C5 17 9 18 12 18"/>
+        <path d="M12 14C14 10 19 10 20 12C19 17 15 18 12 18"/>
+        <path d="M12 14C12 14 9.5 8 12 3C14.5 8 12 14 12 14"/>
+      </svg>
+      <div>
+        <div class="font-bold text-sm leading-tight">Relax Thai Massage 5</div>
+        <div class="text-earth text-xs">Admin Dashboard</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-earth text-xs hidden sm:block" x-text="nowLabel()"></span>
+      <a href="index.html" class="text-xs text-white/50 hover:text-white/80 transition-colors hidden sm:block">← Website</a>
+      <button @click="logout()" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-lg transition-colors">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- Tab Nav -->
+  <div class="bg-white border-b border-gray-200 sticky top-14 z-40">
+    <div class="flex max-w-7xl mx-auto px-4 sm:px-6">
+      <template x-for="t in tabs" :key="t.key">
+        <button @click="tab = t.key"
+                :class="tab === t.key ? 'border-b-2 border-bark text-bark' : 'text-gray-400 hover:text-gray-600'"
+                class="flex items-center gap-2 px-4 py-3.5 text-sm font-medium transition-colors relative">
+          <span x-text="t.label"></span>
+          <span x-show="t.key === 'bookings' && pendingCount() > 0"
+                class="bg-amber-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center"
+                x-text="pendingCount()"></span>
+        </button>
+      </template>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 py-6">
+
+    <!-- ══ BOOKINGS ══ -->
+    <div x-show="tab === 'bookings'">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <h1 class="text-lg font-bold text-soil">Booking Requests</h1>
+        <div class="flex gap-2">
+          <template x-for="f in ['all','pending','approved','rejected']">
+            <button @click="bookingFilter = f"
+                    :class="bookingFilter === f ? 'bg-bark text-white' : 'bg-white text-gray-500 border border-gray-200 hover:border-gray-300'"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors" x-text="f"></button>
+          </template>
+        </div>
+      </div>
+
+      <div x-show="filteredBookings().length === 0" class="text-center py-20 text-gray-300">
+        <svg class="w-10 h-10 mx-auto mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <p class="text-sm">No bookings yet</p>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <template x-for="b in filteredBookings()" :key="b.id">
+          <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
+            <div class="flex items-center justify-between mb-3">
+              <span :class="{
+                'bg-amber-100 text-amber-700': b.status==='pending',
+                'bg-green-100 text-green-700': b.status==='approved',
+                'bg-red-100 text-red-600': b.status==='rejected'
+              }" class="text-xs font-bold px-2.5 py-1 rounded-full capitalize" x-text="b.status"></span>
+              <span class="text-xs text-gray-300" x-text="fmtDt(b.submittedAt)"></span>
+            </div>
+            <div class="mb-3">
+              <div class="font-semibold text-soil text-sm" x-text="b.name"></div>
+              <div class="text-xs text-gray-400" x-text="b.phone"></div>
+            </div>
+            <div class="bg-gray-50 rounded-lg px-3 py-2.5 text-xs space-y-1.5 mb-4">
+              <div class="flex justify-between"><span class="text-gray-400">Date</span><span class="font-medium text-gray-700" x-text="b.date"></span></div>
+              <div class="flex justify-between"><span class="text-gray-400">Time</span><span class="font-medium text-gray-700" x-text="b.time || '—'"></span></div>
+              <div class="flex justify-between"><span class="text-gray-400">Service</span><span class="font-medium text-gray-700 text-right max-w-[60%]" x-text="b.service"></span></div>
+              <div class="flex justify-between"><span class="text-gray-400">Duration</span><span class="font-medium text-gray-700" x-text="b.duration + ' min'"></span></div>
+              <div x-show="b.notes" class="pt-1 border-t border-gray-200 text-gray-500 italic" x-text="b.notes"></div>
+            </div>
+            <div x-show="b.status === 'pending'" class="flex gap-2">
+              <button @click="approveBooking(b.id)" class="flex-1 bg-green-500 hover:bg-green-600 text-white text-xs py-2 rounded-lg font-semibold transition-colors">✓ Approve</button>
+              <button @click="rejectBooking(b.id)"  class="flex-1 bg-red-50 hover:bg-red-100 text-red-500 text-xs py-2 rounded-lg font-semibold transition-colors">✕ Reject</button>
+            </div>
+            <div x-show="b.status === 'approved'">
+              <button @click="convertToTx(b)" class="w-full bg-bark hover:bg-soil text-white text-xs py-2 rounded-lg font-semibold transition-colors">+ Log as Transaction</button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- ══ TRANSACTIONS ══ -->
+    <div x-show="tab === 'transactions'" class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+
+      <!-- Form -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 lg:sticky lg:top-28">
+          <h2 class="text-base font-bold text-soil mb-5">Log Transaction</h2>
+          <form @submit.prevent="addTx()" class="space-y-4">
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="label">Date</label>
+                <input x-model="txForm.date" type="date" required class="input">
+              </div>
+              <div>
+                <label class="label">Time</label>
+                <input x-model="txForm.time" type="time" required class="input">
+              </div>
+            </div>
+
+            <div>
+              <label class="label">Customer <span class="normal-case font-normal text-gray-300">(optional)</span></label>
+              <input x-model="txForm.customer" type="text" placeholder="Walk-in guest" class="input">
+            </div>
+
+            <div>
+              <label class="label">Treatment <span class="text-red-400">*</span></label>
+              <select x-model="txForm.service" @change="autoPrice()" required class="input">
+                <option value="">— Select —</option>
+                <template x-for="s in SERVICES" :key="s.name">
+                  <option :value="s.name" x-text="s.name"></option>
+                </template>
+              </select>
+            </div>
+
+            <div>
+              <label class="label">Duration <span class="text-red-400">*</span></label>
+              <select x-model="txForm.duration" @change="autoPrice()" required class="input">
+                <option value="30">30 min</option>
+                <option value="60" selected>60 min</option>
+                <option value="90">90 min</option>
+                <option value="120">120 min</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="label">Price (฿) <span class="text-red-400">*</span></label>
+              <input x-model="txForm.price" type="number" min="0" required placeholder="Auto-filled or enter manually" class="input">
+            </div>
+
+            <div>
+              <label class="label">Employee <span class="text-red-400">*</span></label>
+              <input x-model="txForm.employee" type="text" required placeholder="Staff name" class="input">
+            </div>
+
+            <div>
+              <label class="label">Payment</label>
+              <div class="flex gap-5 mt-1">
+                <label class="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
+                  <input type="radio" x-model="txForm.payment" value="cash" class="accent-bark"> Cash
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer text-sm text-gray-700">
+                  <input type="radio" x-model="txForm.payment" value="transfer" class="accent-bark"> Transfer
+                </label>
+              </div>
+            </div>
+
+            <div x-show="txForm.payment === 'transfer'">
+              <label class="label">Transfer Slip</label>
+              <input type="file" accept="image/*,.pdf" @change="loadSlip($event)"
+                     class="w-full text-sm text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-bark file:text-white hover:file:bg-soil cursor-pointer">
+              <p x-show="txForm.slipName" class="text-xs text-green-600 mt-1" x-text="'✓ ' + txForm.slipName"></p>
+              <p x-show="slipError" x-text="slipError" class="text-xs text-red-500 mt-1"></p>
+              <p class="text-xs text-gray-300 mt-1">Max 1 MB — stored in browser</p>
+            </div>
+
+            <div>
+              <label class="label">Notes <span class="normal-case font-normal text-gray-300">(optional)</span></label>
+              <textarea x-model="txForm.notes" rows="2" placeholder="Any notes…" class="input resize-none"></textarea>
+            </div>
+
+            <p x-show="txError" x-text="txError" class="text-red-500 text-xs"></p>
+
+            <button type="submit" class="w-full bg-bark hover:bg-soil text-white py-3 rounded-lg text-sm font-semibold transition-colors">
+              Save Transaction
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Today's list -->
+      <div class="lg:col-span-3">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-base font-bold text-soil">
+            Today
+            <span class="text-gray-400 font-normal text-sm" x-text="'(' + todayTxs().length + ' sessions)'"></span>
+          </h2>
+          <span class="text-sm font-bold text-bark" x-text="'฿' + todayTotal().toLocaleString()"></span>
+        </div>
+
+        <div x-show="todayTxs().length === 0" class="bg-white rounded-xl border border-gray-200 text-center py-16 text-gray-300 text-sm">
+          No transactions logged today
+        </div>
+
+        <div class="space-y-3">
+          <template x-for="t in todayTxs()" :key="t.id">
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4 flex items-start gap-3">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between">
+                  <span class="font-semibold text-soil text-sm truncate" x-text="t.service"></span>
+                  <span class="font-bold text-bark text-sm ml-2" x-text="'฿' + Number(t.price).toLocaleString()"></span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-gray-400 mt-1">
+                  <span x-text="t.time"></span>
+                  <span x-text="t.duration + ' min'"></span>
+                  <span x-text="t.employee"></span>
+                  <span :class="t.payment==='cash' ? 'text-green-600' : 'text-blue-600'" x-text="t.payment"></span>
+                </div>
+                <div x-show="t.customer" class="text-xs text-gray-400 mt-0.5" x-text="t.customer"></div>
+                <div x-show="t.notes"    class="text-xs text-gray-400 mt-0.5 italic" x-text="t.notes"></div>
+              </div>
+              <div class="flex items-center gap-2 flex-shrink-0">
+                <button x-show="t.slipData" @click="dlSlip(t)" title="Download slip"
+                        class="text-blue-400 hover:text-blue-600 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </button>
+                <button @click="deleteTx(t.id)" title="Delete"
+                        class="text-gray-300 hover:text-red-400 transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                </button>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ REPORTS ══ -->
+    <div x-show="tab === 'reports'">
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div class="flex flex-wrap gap-2">
+          <template x-for="p in [{k:'today',l:'Today'},{k:'week',l:'This Week'},{k:'month',l:'This Month'},{k:'custom',l:'Custom'}]">
+            <button @click="rpt.period = p.k"
+                    :class="rpt.period === p.k ? 'bg-bark text-white' : 'bg-white text-gray-500 border border-gray-200 hover:border-gray-300'"
+                    class="px-4 py-2 rounded-lg text-sm font-medium transition-colors" x-text="p.l"></button>
+          </template>
+        </div>
+        <button @click="dlExcel()"
+                class="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Excel
+        </button>
+      </div>
+
+      <!-- Custom date range -->
+      <div x-show="rpt.period === 'custom'" class="bg-white rounded-xl border border-gray-200 p-4 mb-5 flex flex-wrap gap-4 items-end">
+        <div>
+          <label class="label">From</label>
+          <input x-model="rpt.from" type="date" class="input w-auto">
+        </div>
+        <div>
+          <label class="label">To</label>
+          <input x-model="rpt.to" type="date" class="input w-auto">
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
+          <div class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">Sessions</div>
+          <div class="text-3xl font-bold text-soil" x-text="rptTxs().length"></div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
+          <div class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">Revenue</div>
+          <div class="text-3xl font-bold text-bark" x-text="'฿' + rptRevenue().toLocaleString()"></div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
+          <div class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">Top Service</div>
+          <div class="text-base font-bold text-soil leading-snug mt-1" x-text="rptTopService() || '—'"></div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-5">
+          <div class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-1">Top Employee</div>
+          <div class="text-base font-bold text-soil leading-snug mt-1" x-text="rptTopEmployee() || '—'"></div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-200 text-xs font-semibold text-gray-400 uppercase tracking-wide">
+                <th class="text-left px-5 py-3">Date</th>
+                <th class="text-left px-5 py-3">Time</th>
+                <th class="text-left px-5 py-3">Customer</th>
+                <th class="text-left px-5 py-3">Service</th>
+                <th class="text-left px-4 py-3">Min</th>
+                <th class="text-left px-4 py-3">Employee</th>
+                <th class="text-left px-4 py-3">Pay</th>
+                <th class="text-right px-5 py-3">Price</th>
+                <th class="text-center px-4 py-3">Slip</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template x-for="t in rptTxs()" :key="t.id">
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                  <td class="px-5 py-3 text-gray-600" x-text="t.date"></td>
+                  <td class="px-5 py-3 text-gray-600" x-text="t.time"></td>
+                  <td class="px-5 py-3 text-gray-700" x-text="t.customer || 'Walk-in'"></td>
+                  <td class="px-5 py-3 font-medium text-soil" x-text="t.service"></td>
+                  <td class="px-4 py-3 text-gray-600" x-text="t.duration"></td>
+                  <td class="px-4 py-3 text-gray-600" x-text="t.employee"></td>
+                  <td class="px-4 py-3">
+                    <span :class="t.payment==='cash' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'"
+                          class="text-xs font-semibold px-2 py-0.5 rounded-full capitalize" x-text="t.payment"></span>
+                  </td>
+                  <td class="px-5 py-3 text-right font-bold text-bark" x-text="'฿' + Number(t.price).toLocaleString()"></td>
+                  <td class="px-4 py-3 text-center">
+                    <button x-show="t.slipData" @click="dlSlip(t)" class="text-blue-400 hover:text-blue-600 transition-colors">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    </button>
+                    <span x-show="!t.slipData" class="text-gray-200 text-xs">—</span>
+                  </td>
+                </tr>
+              </template>
+              <tr x-show="rptTxs().length === 0">
+                <td colspan="9" class="text-center py-14 text-gray-300 text-sm">No transactions for this period</td>
+              </tr>
+            </tbody>
+            <tfoot x-show="rptTxs().length > 0">
+              <tr class="bg-gray-50 border-t-2 border-gray-200 font-semibold">
+                <td colspan="7" class="px-5 py-3 text-sm text-gray-600">Total</td>
+                <td class="px-5 py-3 text-right font-bold text-bark" x-text="'฿' + rptRevenue().toLocaleString()"></td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SHARED STYLES (Tailwind @apply workaround via <style>)
+═══════════════════════════════════════════════════════════ -->
+<style>
+  .label  { display:block; font-size:.65rem; font-weight:600; color:#9ca3af; text-transform:uppercase; letter-spacing:.05em; margin-bottom:.25rem; }
+  .input  { width:100%; border:1px solid #e5e7eb; border-radius:.5rem; padding:.5rem .75rem; font-size:.875rem; color:#1c1917; background:#fff; outline:none; transition:border-color .15s; }
+  .input:focus { border-color:#8B6F47; box-shadow:0 0 0 2px rgba(139,111,71,.15); }
+</style>
+
+<!-- ═══════════════════════════════════════════════════════════
+     ALPINE.JS LOGIC
+═══════════════════════════════════════════════════════════ -->
+<script>
+function admin() {
+
+  const SERVICES = [
+    { name: 'นวดไทย · Thai Massage',             p: { 30:null, 60:350,  90:530,  120:700  } },
+    { name: 'นวดเท้า · Foot Massage',             p: { 30:200,  60:300,  90:450,  120:600  } },
+    { name: 'นวดน้ำมัน · Oil Massage',            p: { 30:null, 60:500,  90:750,  120:1000 } },
+    { name: 'นวดน้ำมันอโรมา · Aroma Massage',     p: { 30:null, 60:600,  90:900,  120:1200 } },
+    { name: 'นวดน้ำมันอโลเวร่า · Aloe Vera Oil',  p: { 30:null, 60:700,  90:1000, 120:1400 } },
+    { name: 'นวดน้ำมันร้อน · Hot Oil Massage',    p: { 30:null, 60:800,  90:1200, 120:1600 } },
+    { name: 'นวดไทยรีดเส้น · Thai Balm',          p: { 30:null, 60:500,  90:750,  120:1000 } },
+    { name: 'นวดประคบสมุนไพร · Herbal Compress',  p: { 30:null, 60:null, 90:900,  120:1200 } },
+    { name: 'นวดแก้อาการ · Remedial Massage',     p: { 30:null, 60:null, 90:900,  120:null } },
+    { name: 'นวดหลัง+หัว+คอ+บ่า · Back/Neck',    p: { 30:null, 60:400,  90:600,  120:800  } },
+    { name: 'สกินแคร์สปาเซ็ต · Skincare Spa Set', p: { 30:null, 60:null, 90:1450, 120:null } },
+  ];
+
+  const blankTx = (keepEmp = '') => ({
+    date: new Date().toISOString().slice(0,10),
+    time: new Date().toTimeString().slice(0,5),
+    customer: '', service: '', duration: '60', price: '',
+    employee: keepEmp, payment: 'cash',
+    slipData: null, slipName: '', notes: ''
+  });
+
+  return {
+    // ── Auth ──────────────────────────────────────────
+    loggedIn: false,
+    passwordInput: '',
+    loginError: '',
+
+    // ── Nav ───────────────────────────────────────────
+    tab: 'bookings',
+    tabs: [
+      { key: 'bookings',     label: 'Bookings'     },
+      { key: 'transactions', label: 'Transactions' },
+      { key: 'reports',      label: 'Reports'      },
+    ],
+
+    // ── Data ──────────────────────────────────────────
+    bookings: [],
+    transactions: [],
+    SERVICES,
+
+    // ── Booking list state ────────────────────────────
+    bookingFilter: 'all',
+
+    // ── Transaction form ──────────────────────────────
+    txForm: blankTx(),
+    txError: '',
+    slipError: '',
+
+    // ── Reports ───────────────────────────────────────
+    rpt: {
+      period: 'today',
+      from: new Date().toISOString().slice(0,10),
+      to:   new Date().toISOString().slice(0,10),
+    },
+
+    // ── Lifecycle ─────────────────────────────────────
+    init() {
+      if (!localStorage.getItem('rtm_pass')) localStorage.setItem('rtm_pass', 'admin1234');
+      this.load();
+    },
+
+    load() {
+      this.bookings     = JSON.parse(localStorage.getItem('rtm_bookings')     || '[]');
+      this.transactions = JSON.parse(localStorage.getItem('rtm_transactions') || '[]');
+    },
+
+    saveBookings()     { localStorage.setItem('rtm_bookings',     JSON.stringify(this.bookings));     },
+    saveTxs()          { localStorage.setItem('rtm_transactions', JSON.stringify(this.transactions)); },
+
+    // ── Auth ──────────────────────────────────────────
+    login() {
+      if (this.passwordInput === (localStorage.getItem('rtm_pass') || 'admin1234')) {
+        this.loggedIn = true; this.loginError = ''; this.load();
+      } else {
+        this.loginError = 'Wrong password. Try again.';
+      }
+    },
+    logout() { this.loggedIn = false; this.passwordInput = ''; },
+
+    nowLabel() {
+      return new Date().toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' })
+           + ' · ' + new Date().toTimeString().slice(0,5);
+    },
+    fmtDt(iso) {
+      if (!iso) return '';
+      return new Date(iso).toLocaleDateString('en-GB', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+    },
+
+    // ── Bookings ──────────────────────────────────────
+    pendingCount() { return this.bookings.filter(b => b.status === 'pending').length; },
+
+    filteredBookings() {
+      return this.bookings
+        .filter(b => this.bookingFilter === 'all' || b.status === this.bookingFilter)
+        .sort((a,b) => b.id - a.id);
+    },
+
+    approveBooking(id) {
+      const b = this.bookings.find(b => b.id === id);
+      if (b) { b.status = 'approved'; this.saveBookings(); }
+    },
+    rejectBooking(id) {
+      const b = this.bookings.find(b => b.id === id);
+      if (b) { b.status = 'rejected'; this.saveBookings(); }
+    },
+    convertToTx(b) {
+      this.tab = 'transactions';
+      this.txForm = {
+        date: b.date, time: b.time || new Date().toTimeString().slice(0,5),
+        customer: b.name, service: '', duration: b.duration || '60', price: '',
+        employee: '', payment: 'cash', slipData: null, slipName: '',
+        notes: [b.phone, b.notes].filter(Boolean).join(' | '),
+      };
+      // Try to match the service name to our bilingual list
+      const match = SERVICES.find(s =>
+        s.name.toLowerCase().includes((b.service||'').toLowerCase()) ||
+        (b.service||'').toLowerCase().includes(s.name.split('·')[0].trim().toLowerCase())
+      );
+      if (match) { this.txForm.service = match.name; this.autoPrice(); }
+    },
+
+    // ── Transaction form ──────────────────────────────
+    autoPrice() {
+      const svc = SERVICES.find(s => s.name === this.txForm.service);
+      const d   = parseInt(this.txForm.duration);
+      if (svc && svc.p[d]) this.txForm.price = svc.p[d];
+    },
+
+    loadSlip(evt) {
+      const file = evt.target.files[0];
+      if (!file) return;
+      if (file.size > 1024 * 1024) { this.slipError = 'File too large (max 1 MB).'; return; }
+      this.slipError = '';
+      const reader = new FileReader();
+      reader.onload = e => { this.txForm.slipData = e.target.result; this.txForm.slipName = file.name; };
+      reader.readAsDataURL(file);
+    },
+
+    addTx() {
+      if (!this.txForm.service || !this.txForm.employee || this.txForm.price === '') {
+        this.txError = 'Service, employee, and price are required.'; return;
+      }
+      this.txError = '';
+      this.transactions.unshift({ id: Date.now(), ...this.txForm });
+      this.saveTxs();
+      const emp = this.txForm.employee;
+      this.txForm = blankTx(emp);
+    },
+
+    deleteTx(id) {
+      if (!confirm('Delete this transaction?')) return;
+      this.transactions = this.transactions.filter(t => t.id !== id);
+      this.saveTxs();
+    },
+
+    dlSlip(t) {
+      if (!t.slipData) return;
+      const ext = (t.slipName || 'slip').split('.').pop();
+      const a = document.createElement('a');
+      a.href = t.slipData;
+      a.download = `slip-${t.date}-${t.service.split('·')[0].trim().replace(/\s/g,'-')}.${ext}`;
+      a.click();
+    },
+
+    todayTxs() {
+      const d = new Date().toISOString().slice(0,10);
+      return this.transactions.filter(t => t.date === d);
+    },
+    todayTotal() { return this.todayTxs().reduce((s,t) => s + Number(t.price||0), 0); },
+
+    // ── Reports ───────────────────────────────────────
+    rptTxs() {
+      const now   = new Date();
+      const today = now.toISOString().slice(0,10);
+      let list    = [...this.transactions];
+
+      if (this.rpt.period === 'today') {
+        list = list.filter(t => t.date === today);
+      } else if (this.rpt.period === 'week') {
+        const dow = new Date(now); dow.setDate(now.getDate() - now.getDay());
+        const start = dow.toISOString().slice(0,10);
+        list = list.filter(t => t.date >= start);
+      } else if (this.rpt.period === 'month') {
+        list = list.filter(t => t.date.startsWith(today.slice(0,7)));
+      } else if (this.rpt.period === 'custom') {
+        if (this.rpt.from) list = list.filter(t => t.date >= this.rpt.from);
+        if (this.rpt.to)   list = list.filter(t => t.date <= this.rpt.to);
+      }
+
+      return list.sort((a,b) => (b.date + b.time).localeCompare(a.date + a.time));
+    },
+
+    rptRevenue()     { return this.rptTxs().reduce((s,t) => s + Number(t.price||0), 0); },
+    rptTopService()  { return this._topBy(this.rptTxs(), t => t.service.split('·')[0].trim()); },
+    rptTopEmployee() { return this._topBy(this.rptTxs(), t => t.employee); },
+    _topBy(arr, fn)  {
+      const m = {};
+      arr.forEach(t => { const k = fn(t); m[k] = (m[k]||0) + 1; });
+      return Object.entries(m).sort((a,b) => b[1]-a[1])[0]?.[0] || '';
+    },
+
+    dlExcel() {
+      const rows = this.rptTxs();
+      if (!rows.length) { alert('No transactions in this period.'); return; }
+
+      const data = rows.map(t => ({
+        'Date':           t.date,
+        'Time':           t.time,
+        'Customer':       t.customer || 'Walk-in',
+        'Service':        t.service,
+        'Duration (min)': Number(t.duration),
+        'Price (฿)':      Number(t.price),
+        'Employee':       t.employee,
+        'Payment':        t.payment,
+        'Notes':          t.notes || '',
+      }));
+
+      const summary = [
+        { Metric: 'Report Period',      Value: this.rpt.period },
+        { Metric: 'Total Sessions',     Value: rows.length },
+        { Metric: 'Total Revenue (฿)',  Value: this.rptRevenue() },
+        { Metric: 'Top Service',        Value: this.rptTopService() },
+        { Metric: 'Top Employee',       Value: this.rptTopEmployee() },
+        { Metric: 'Generated',          Value: new Date().toLocaleString('en-GB') },
+      ];
+
+      const wb = XLSX.utils.book_new();
+
+      const ws1 = XLSX.utils.json_to_sheet(summary);
+      ws1['!cols'] = [{ wch:22 }, { wch:30 }];
+      XLSX.utils.book_append_sheet(wb, ws1, 'Summary');
+
+      const ws2 = XLSX.utils.json_to_sheet(data);
+      ws2['!cols'] = [{ wch:12 },{ wch:8 },{ wch:18 },{ wch:32 },{ wch:14 },{ wch:12 },{ wch:14 },{ wch:10 },{ wch:28 }];
+      XLSX.utils.book_append_sheet(wb, ws2, 'Transactions');
+
+      const label = this.rpt.period === 'custom'
+        ? `${this.rpt.from}_${this.rpt.to}`
+        : this.rpt.period;
+      XLSX.writeFile(wb, `RTM5-${label}-${new Date().toISOString().slice(0,10)}.xlsx`);
+    },
+  };
+}
+</script>
+</body>
+</html>

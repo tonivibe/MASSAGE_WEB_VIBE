@@ -1,0 +1,18 @@
+{
+  "name": "massage-web-vibe",
+  "version": "1.0.0",
+  "description": "Website for Relax Thai Massage 5",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "publish:github": "bash scripts/publish-github.sh",
+    "publish:netlify": "bash scripts/publish-netlify.sh",
+    "publish:vercel": "bash scripts/publish-vercel.sh"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "tailwindcss": "^4.1.8"
+  }
+}

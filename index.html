@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth" x-data="site()" :class="{ dark: darkMode }">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relax Thai Massage 5 — นวดเพื่อสุขภาพ</title>
+  <meta name="description" content="Relax Thai Massage 5 — Traditional Thai massage, aromatherapy, and body treatments in Bangkok. Open daily 10AM–10PM.">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Proza+Libre:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F5F0E8', sand: '#E8DCC8',
+            earth: '#C4A882', bark: '#8B6F47', soil: '#5C4033',
+          },
+          fontFamily: {
+            display: ['Cormorant Garamond', 'Georgia', 'serif'],
+            body:    ['Proza Libre', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    body { font-family: 'Proza Libre', system-ui, sans-serif; }
+    h1,h2,h3,h4 { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* ── Dark mode — warm charcoal ── */
+    .dark body              { background: #1a1510; color: #ede0c8; }
+    .dark .bg-white         { background: #252018 !important; }
+    .dark .bg-cream         { background: #1a1510 !important; }
+    .dark .bg-sand          { background: #221b12 !important; }
+    .dark .dark-header      { background: rgba(26,21,16,0.98) !important; border-color: #3a2c1e !important; }
+    .dark .dark-nav         { background: rgba(22,18,13,0.98) !important; border-color: #3a2c1e !important; }
+    .dark .text-soil        { color: #e8d4b0 !important; }
+    .dark .text-bark        { color: #c8903a !important; }
+    .dark .text-earth       { color: #b87a30 !important; }
+    .dark .text-stone-700   { color: #ddc8a0 !important; }
+    .dark .text-stone-600   { color: #c4a26a !important; }
+    .dark .text-stone-500   { color: #a88040 !important; }
+    .dark .border-sand      { border-color: #3a2c1e !important; }
+    .dark .border-stone-200 { border-color: #3a2c1e !important; }
+
+    /* ── Hero ── */
+    .hero-bg {
+      background:
+        linear-gradient(160deg, rgba(30,16,6,0.82) 0%, rgba(50,28,10,0.52) 55%, rgba(30,16,6,0.72) 100%),
+        url('/images/Gemini_Generated_Image_l74n6gl74n6gl74n.png') center 40%/cover no-repeat;
+    }
+
+    /* ── Service image cards ── */
+    .svc-card { position: relative; overflow: hidden; }
+    .svc-card .svc-img { transition: transform 0.55s ease; display: block; width: 100%; height: 100%; object-fit: cover; }
+    .svc-card:hover .svc-img { transform: scale(1.06); }
+    .svc-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(46,26,12,0.88) 0%, rgba(46,26,12,0.15) 50%, transparent 70%);
+    }
+    .svc-label { position: absolute; bottom: 0; left: 0; right: 0; z-index: 10; padding: 1.25rem 1.25rem 1.1rem; }
+
+    /* ── Floating card in About section ── */
+    .floating-visit-card {
+      position: absolute; bottom: -1.5rem; left: -1.5rem; z-index: 20;
+      background: #F5F0E8; border-left: 3px solid #C4A882;
+      padding: 1.5rem; width: 195px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.14);
+    }
+    .dark .floating-visit-card { background: #2d2418; }
+
+    /* ── Quote mark for reviews ── */
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5.5rem; line-height: 0.75; color: #E8DCC8;
+      display: block; margin-bottom: 0.75rem;
+    }
+    .dark .quote-mark { color: #3a2c1e; }
+
+    /* ── Buttons ── */
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      border: 1px solid rgba(255,255,255,0.7); color: white;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 0.7rem 1.6rem;
+      transition: background 0.2s;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.15); }
+    .btn-outline-dark {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      border: 1px solid #5C4033; color: #5C4033;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 0.7rem 1.6rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline-dark:hover { background: #5C4033; color: white; }
+    .dark .btn-outline-dark { border-color: #c8903a; color: #c8903a; }
+    .dark .btn-outline-dark:hover { background: #c8903a; color: white; }
+    .btn-solid-bark {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: #8B6F47; color: white;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; padding: 0.7rem 1.6rem;
+      transition: background 0.2s;
+    }
+    .btn-solid-bark:hover { background: #5C4033; }
+    .btn-outline-bark-sm {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      border: 1px solid #8B6F47; color: #8B6F47;
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 0.5rem 1rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline-bark-sm:hover { background: #8B6F47; color: white; }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; color: #C4A882;
+    }
+    .dark .section-label { color: #b87a30; }
+
+    /* ── FAQ accordion ── */
+    .faq-item { border-bottom: 1px solid #E8DCC8; }
+    .dark .faq-item { border-color: #3a2c1e; }
+    .faq-icon { transition: transform 0.25s ease; flex-shrink: 0; }
+    .faq-icon.is-open { transform: rotate(45deg); }
+  </style>
+</head>
+
+<body class="antialiased bg-cream overflow-x-hidden">
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<div class="dark-header bg-white border-b border-stone-200 hidden md:block">
+  <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+    <!-- Phone -->
+    <div class="flex items-center gap-2 text-sm text-stone-500">
+      <svg class="w-4 h-4 text-bark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+      </svg>
+      <span>[กรุณาใส่เบอร์โทร]</span>
+    </div>
+    <!-- Logo -->
+    <div class="text-center">
+      <div class="flex items-center justify-center gap-2 mb-0.5">
+        <svg class="w-5 h-5 text-bark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22V14"/>
+          <path d="M12 14C10 10 5 10 4 12C5 17 9 18 12 18"/>
+          <path d="M12 14C14 10 19 10 20 12C19 17 15 18 12 18"/>
+          <path d="M12 14C12 14 9.5 8 12 3C14.5 8 12 14 12 14"/>
+        </svg>
+      </div>
+      <div class="font-display text-xl font-semibold text-soil tracking-wide">Relax Thai Massage 5</div>
+      <div class="text-[10px] text-earth tracking-[0.3em] uppercase">นวดเพื่อสุขภาพ</div>
+    </div>
+    <!-- Book Now -->
+    <a href="#booking" class="btn-outline-dark">
+      <span x-text="lang === 'th' ? 'จองนัด ›' : 'Book Now ›'"></span>
+    </a>
+  </div>
+</div>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav class="dark-nav sticky top-0 z-50 bg-white border-b border-stone-200 shadow-sm" x-data="{ open: false }">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-center justify-between h-12 md:justify-center md:gap-8">
+
+      <!-- Mobile logo -->
+      <a href="#" class="md:hidden font-display text-base font-semibold text-soil flex items-center gap-2">
+        <svg class="w-4 h-4 text-bark flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22V14"/>
+          <path d="M12 14C10 10 5 10 4 12C5 17 9 18 12 18"/>
+          <path d="M12 14C14 10 19 10 20 12C19 17 15 18 12 18"/>
+          <path d="M12 14C12 14 9.5 8 12 3C14.5 8 12 14 12 14"/>
+        </svg>
+        Relax Thai Massage 5
+      </a>
+
+      <!-- Desktop nav links -->
+      <div class="hidden md:flex items-center gap-7">
+        <a href="#"        class="section-label hover:text-bark transition-colors" x-text="lang==='th'?'หน้าหลัก':'HOME'"></a>
+        <a href="#services" class="section-label hover:text-bark transition-colors" x-text="lang==='th'?'บริการ':'SERVICES'"></a>
+        <a href="#pricing"  class="section-label hover:text-bark transition-colors" x-text="lang==='th'?'ราคา':'PRICING'"></a>
+        <a href="#reviews"  class="section-label hover:text-bark transition-colors" x-text="lang==='th'?'รีวิว':'REVIEWS'"></a>
+        <a href="#about"    class="section-label hover:text-bark transition-colors" x-text="lang==='th'?'เกี่ยวกับเรา':'ABOUT'"></a>
+        <a href="#contact"  class="section-label hover:text-bark transition-colors" x-text="lang==='th'?'ติดต่อ':'CONTACT'"></a>
+      </div>
+
+      <!-- Right controls -->
+      <div class="flex items-center gap-2">
+        <button @click="lang = lang==='th'?'en':'th'"
+                class="hidden md:flex section-label text-bark hover:text-soil transition-colors items-center gap-1 ml-4 border border-earth/40 px-2.5 py-1 hover:border-bark"
+                :aria-label="lang==='th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย'">
+          <span x-text="lang==='th'?'EN':'TH'"></span>
+        </button>
+        <button @click="darkMode = !darkMode"
+                class="w-8 h-8 flex items-center justify-center text-stone-400 hover:text-bark transition-colors"
+                :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'">
+          <svg x-show="!darkMode" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg x-show="darkMode"  class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+        </button>
+        <!-- Mobile hamburger -->
+        <button @click="open=!open" class="md:hidden w-8 h-8 flex items-center justify-center text-soil" :aria-label="open ? 'Close menu' : 'Open menu'">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            <path x-show="open"  stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div x-show="open" x-transition @click.away="open=false"
+       class="bg-white border-t border-stone-100 py-4 md:hidden">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col gap-1">
+      <a href="#services" @click="open=false" class="py-2.5 text-sm font-medium text-stone-600 hover:text-bark border-b border-stone-100" x-text="lang==='th'?'บริการ':'Services'"></a>
+      <a href="#pricing"  @click="open=false" class="py-2.5 text-sm font-medium text-stone-600 hover:text-bark border-b border-stone-100" x-text="lang==='th'?'ราคา':'Pricing'"></a>
+      <a href="#reviews"  @click="open=false" class="py-2.5 text-sm font-medium text-stone-600 hover:text-bark border-b border-stone-100" x-text="lang==='th'?'รีวิว':'Reviews'"></a>
+      <a href="#about"    @click="open=false" class="py-2.5 text-sm font-medium text-stone-600 hover:text-bark border-b border-stone-100" x-text="lang==='th'?'เกี่ยวกับเรา':'About'"></a>
+      <a href="#contact"  @click="open=false" class="py-2.5 text-sm font-medium text-stone-600 hover:text-bark" x-text="lang==='th'?'ติดต่อ':'Contact'"></a>
+      <div class="pt-3 flex gap-3">
+        <a href="#booking" @click="open=false" class="btn-solid-bark flex-1 justify-center" x-text="lang==='th'?'จองเลย':'Book Now'"></a>
+        <button @click="lang=lang==='th'?'en':'th'" class="btn-outline-bark-sm" x-text="lang==='th'?'EN':'TH'"></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section class="hero-bg min-h-screen flex items-end pb-20 lg:pb-28 relative">
+
+  <!-- Decorative SVG watermark -->
+  <div class="absolute right-6 top-1/2 -translate-y-1/2 opacity-[0.06] pointer-events-none select-none" aria-hidden="true">
+    <svg viewBox="0 0 160 160" class="w-56 h-56 lg:w-80 lg:h-80 text-white" fill="none" stroke="currentColor" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="80" cy="80" r="74" stroke-dasharray="5 4"/>
+      <circle cx="80" cy="80" r="52" stroke-dasharray="3 3"/>
+      <path d="M80 130V80"/>
+      <path d="M80 80C68 56 36 54 26 64C28 94 52 100 80 94"/>
+      <path d="M80 80C92 56 124 54 134 64C132 94 108 100 80 94"/>
+      <path d="M80 80C80 80 60 44 80 16C100 44 80 80 80 80"/>
+      <path d="M80 94C80 94 58 106 50 124"/>
+      <path d="M80 94C80 94 102 106 110 124"/>
+      <circle cx="80" cy="80" r="7"/>
+      <circle cx="80" cy="80" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
+
+  <div class="relative w-full max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 items-end gap-10">
+
+      <!-- Left: headline -->
+      <div>
+        <p class="text-earth/70 text-xs tracking-[0.3em] uppercase mb-5 font-medium"
+           x-text="lang==='th' ? 'ยินดีต้อนรับสู่' : 'Welcome to'"></p>
+        <h1 class="font-display text-white leading-[0.92] font-light">
+          <span class="block text-6xl sm:text-8xl lg:text-9xl"
+                x-text="lang==='th' ? 'สัมผัส' : 'WHERE'"></span>
+          <span class="block text-6xl sm:text-8xl lg:text-9xl italic text-earth"
+                x-text="lang==='th' ? 'ความผ่อนคลาย' : 'CALM MEETS'"></span>
+          <span class="block text-6xl sm:text-8xl lg:text-9xl"
+                x-text="lang==='th' ? 'แท้จริง' : 'TRADITION'"></span>
+        </h1>
+        <p class="mt-7 text-white/65 text-sm leading-relaxed max-w-sm"
+           x-text="lang==='th'
+             ? 'การนวดไทยแท้โดยผู้เชี่ยวชาญ เพื่อฟื้นฟูร่างกายและจิตใจอย่างสมบูรณ์'
+             : 'Authentic Thai massage by skilled therapists. Restore balance, ease tension, and find genuine calm.'">
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="#booking" class="btn-outline-white">
+            <span x-text="lang==='th' ? 'จองนัดหมาย ›' : 'Book a Session ›'"></span>
+          </a>
+          <a href="#services" class="btn-outline-white" style="border-color:rgba(255,255,255,0.35)">
+            <span x-text="lang==='th' ? 'ดูบริการ ›' : 'Explore Services ›'"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: floating promo card -->
+      <div class="flex lg:justify-end">
+        <div class="bg-white/95 backdrop-blur-sm shadow-2xl p-6 max-w-xs w-full">
+          <p class="section-label mb-3" x-text="lang==='th' ? 'สำหรับลูกค้าใหม่' : 'Special for new clients'"></p>
+          <p class="font-display text-4xl text-soil font-semibold leading-tight"
+             x-text="lang==='th' ? 'ส่วนลด 10%' : '10% OFF'"></p>
+          <p class="text-sm text-stone-500 mt-1"
+             x-text="lang==='th' ? 'สำหรับการจองครั้งแรก' : 'On your first visit, any treatment'"></p>
+          <div class="mt-5">
+            <a href="#booking" class="btn-solid-bark">
+              <span x-text="lang==='th' ? 'จองเลย ›' : 'Book Now ›'"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ STATS BAND ══════════════════════ -->
+<div class="bg-sand border-y border-earth/20">
+  <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-3 divide-x divide-earth/20 text-center">
+    <div class="px-4">
+      <div class="font-display text-4xl font-semibold text-soil">5.0</div>
+      <div class="flex justify-center gap-0.5 my-1">
+        <template x-for="n in 5">
+          <svg class="w-3.5 h-3.5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </template>
+      </div>
+      <div class="text-xs text-stone-500 tracking-wider uppercase">Google Rating</div>
+    </div>
+    <div class="px-4">
+      <div class="font-display text-4xl font-semibold text-soil">10+</div>
+      <div class="text-xs text-stone-500 mt-2 tracking-wider uppercase" x-text="lang==='th'?'ปีประสบการณ์':'Years Experience'"></div>
+    </div>
+    <div class="px-4">
+      <div class="font-display text-4xl font-semibold text-soil">100%</div>
+      <div class="text-xs text-stone-500 mt-2 tracking-wider uppercase" x-text="lang==='th'?'ลูกค้าพึงพอใจ':'Guest Satisfaction'"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ ABOUT ══════════════════════ -->
+<section id="about" class="bg-cream py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+
+      <!-- Left: real shop photo with floating card -->
+      <div class="relative pt-6 pl-6">
+        <div class="relative aspect-[3/4] overflow-visible">
+          <!-- Floating visit card -->
+          <div class="floating-visit-card">
+            <p class="font-display text-base font-semibold text-soil leading-snug"
+               x-text="lang==='th' ? 'มาครั้งแรก?' : 'Planning Your Visit?'"></p>
+            <p class="text-xs text-stone-500 mt-2 leading-relaxed"
+               x-text="lang==='th'
+                 ? 'จองออนไลน์ง่ายๆ เราพร้อมดูแลคุณตั้งแต่ก้าวแรก'
+                 : 'Book online and we\'ll have everything ready for your arrival.'">
+            </p>
+            <a href="#booking" class="mt-4 flex items-center gap-1 text-bark hover:text-soil transition-colors">
+              <span class="text-xs font-semibold tracking-wider uppercase"
+                    x-text="lang==='th' ? 'จองเลย' : 'Book Now'"></span>
+              <span class="text-sm">›</span>
+            </a>
+          </div>
+          <!-- Real interior photo -->
+          <img src="/images/messageImage_1777656221351.jpg"
+               alt="Relax Thai Massage 5 — foot massage area with reclining chairs"
+               class="w-full h-full object-cover shadow-xl">
+        </div>
+      </div>
+
+      <!-- Right: text -->
+      <div class="lg:pl-6">
+        <p class="section-label mb-4" x-text="lang==='th' ? 'เกี่ยวกับเรา' : 'ABOUT US'"></p>
+        <h2 class="font-display font-light leading-tight text-soil"
+            style="font-size: clamp(2.8rem, 5vw, 4.5rem);"
+            x-html="lang==='th'
+              ? 'ค้นพบ<br><em>ความผ่อนคลาย</em><br>แบบไทยแท้'
+              : 'DISCOVER<br><em>AUTHENTIC</em><br>WELLNESS'">
+        </h2>
+        <div class="mt-6 space-y-4 text-stone-600 text-sm leading-relaxed"
+             x-html="lang==='th'
+               ? '<p>Relax Thai Massage 5 ก่อตั้งขึ้นด้วยความหลงใหลในการดูแลสุขภาพแบบไทยดั้งเดิม เราคัดเลือกนักนวดที่มีประสบการณ์และได้รับการฝึกอบรมอย่างมืออาชีพ เพื่อมอบประสบการณ์การนวดที่ดีที่สุดให้กับลูกค้าทุกท่าน</p><p>บรรยากาศของเราออกแบบให้สงบ ผ่อนคลาย และเป็นส่วนตัว เหมาะสำหรับทั้งคนไทยและนักท่องเที่ยวต่างชาติ</p>'
+               : '<p>Relax Thai Massage 5 was founded with a deep passion for traditional Thai wellness. Our skilled therapists are professionally trained to deliver the finest healing experiences.</p><p>Our serene, thoughtfully designed space welcomes both local and international guests seeking genuine rest and therapeutic care.</p>'">
+        </div>
+
+        <!-- Feature pills — SVG icons, no emojis -->
+        <div class="mt-8 grid grid-cols-2 gap-4">
+          <div class="border-l-2 border-earth pl-4">
+            <div class="w-6 h-6 text-bark mb-2" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+              </svg>
+            </div>
+            <div class="text-sm font-medium text-soil" x-text="lang==='th' ? 'ส่วนผสมธรรมชาติ' : 'Natural Ingredients'"></div>
+          </div>
+          <div class="border-l-2 border-earth pl-4">
+            <div class="w-6 h-6 text-bark mb-2" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 11V6a2 2 0 00-2-2 2 2 0 00-2 2M14 10V4a2 2 0 00-2-2 2 2 0 00-2 2v2M10 10.5V6a2 2 0 00-2-2 2 2 0 00-2 2v8a6 6 0 006 6 6 6 0 006-6v-3a2 2 0 00-2-2 2 2 0 00-2 2"/>
+              </svg>
+            </div>
+            <div class="text-sm font-medium text-soil" x-text="lang==='th' ? 'นักนวดมืออาชีพ' : 'Expert Therapists'"></div>
+          </div>
+          <div class="border-l-2 border-earth pl-4">
+            <div class="w-6 h-6 text-bark mb-2" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.59 4.59A2 2 0 1111 8H2m10.59 11.41A2 2 0 1014 16H2m15.73-8.27A2.5 2.5 0 1119.5 12H2"/>
+              </svg>
+            </div>
+            <div class="text-sm font-medium text-soil" x-text="lang==='th' ? 'บรรยากาศสงบ' : 'Serene Atmosphere'"></div>
+          </div>
+          <div class="border-l-2 border-earth pl-4">
+            <div class="w-6 h-6 text-bark mb-2" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <div class="text-sm font-medium text-soil" x-text="lang==='th' ? 'เปิดทุกวัน' : 'Open Every Day'"></div>
+          </div>
+        </div>
+
+        <div class="mt-10">
+          <a href="#services" class="btn-outline-dark">
+            <span x-text="lang==='th' ? 'ดูบริการทั้งหมด ›' : 'Explore Services ›'"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SERVICES ══════════════════════ -->
+<section id="services" class="bg-sand py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+    <div class="mb-12 max-w-xl">
+      <p class="section-label mb-4" x-text="lang==='th' ? 'บริการของเรา' : 'OUR SERVICES'"></p>
+      <h2 class="font-display font-light leading-tight text-soil"
+          style="font-size: clamp(2.5rem, 4.5vw, 4rem);"
+          x-html="lang==='th'
+            ? 'เลือกสรรบริการ<br><em>ที่เหมาะกับคุณ</em>'
+            : 'ENHANCE YOUR<br><em>WELL-BEING</em>'">
+      </h2>
+    </div>
+
+    <!-- Service grid: first and sixth cards span 2 cols for visual rhythm -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <template x-for="(s, i) in services[lang]" :key="s.name">
+        <div class="svc-card cursor-pointer group"
+             :class="i === 0 || i === 5 ? 'lg:col-span-2 aspect-[4/3]' : 'aspect-[3/4]'">
+          <img :src="s.photo" :alt="s.name" class="svc-img" loading="lazy">
+          <div class="svc-overlay"></div>
+          <div class="svc-label">
+            <div class="flex items-end justify-between">
+              <div>
+                <div class="text-white font-display text-lg font-light leading-snug" x-text="s.name"></div>
+                <div class="text-earth/80 text-xs mt-0.5" x-text="s.duration"></div>
+              </div>
+              <a href="#pricing"
+                 class="text-white/60 hover:text-white text-xs tracking-wider uppercase transition-colors"
+                 x-text="lang==='th' ? 'ราคา ›' : 'Pricing ›'"></a>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ PROMO BANNER ══════════════════════ -->
+<section class="relative overflow-hidden" style="background: linear-gradient(135deg, #8B6F47 0%, #5C4033 100%);">
+  <!-- Subtle concentric circle decoration -->
+  <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/3 opacity-[0.07] pointer-events-none" aria-hidden="true">
+    <svg viewBox="0 0 300 300" class="w-64 h-64 lg:w-96 lg:h-96" fill="none" stroke="white" stroke-width="0.8">
+      <circle cx="150" cy="150" r="140"/><circle cx="150" cy="150" r="110"/>
+      <circle cx="150" cy="150" r="80"/><circle cx="150" cy="150" r="50"/>
+      <circle cx="150" cy="150" r="20"/>
+    </svg>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28 relative">
+    <div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-10">
+      <!-- Left: offer -->
+      <div>
+        <p class="text-earth text-xs tracking-[0.28em] uppercase mb-4 font-medium"
+           x-text="lang==='th' ? 'โปรโมชั่นพิเศษ' : 'SPECIAL OFFER'"></p>
+        <h2 class="font-display text-white leading-tight font-light"
+            style="font-size: clamp(2.8rem, 5vw, 4.5rem);"
+            x-html="lang==='th'
+              ? 'สิทธิพิเศษ<br><em>ลูกค้าใหม่</em>'
+              : 'FIRST TIME<br><em>GUEST OFFER'">
+        </h2>
+        <div class="mt-8 space-y-3">
+          <div class="border border-white/30 text-white px-5 py-3 inline-flex items-center gap-3 w-full max-w-sm">
+            <svg class="w-3 h-3 text-earth flex-shrink-0" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="6,0 7.5,4.5 12,4.5 8.25,7.5 9.75,12 6,9 2.25,12 3.75,7.5 0,4.5 4.5,4.5"/></svg>
+            <span class="text-xs font-semibold tracking-widest uppercase"
+                  x-text="lang==='th' ? 'ส่วนลด 10% สำหรับการจองครั้งแรก' : '10% OFF YOUR FIRST VISIT'"></span>
+          </div>
+          <div class="border border-white/30 text-white px-5 py-3 inline-flex items-center gap-3 w-full max-w-sm">
+            <svg class="w-3 h-3 text-earth flex-shrink-0" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><polygon points="6,0 7.5,4.5 12,4.5 8.25,7.5 9.75,12 6,9 2.25,12 3.75,7.5 0,4.5 4.5,4.5"/></svg>
+            <span class="text-xs font-semibold tracking-widest uppercase"
+                  x-text="lang==='th' ? 'ฟรี! สครับเท้าเมื่อจอง 90 นาที' : 'FREE FOOT SCRUB WITH 90 MIN BOOKING'"></span>
+          </div>
+        </div>
+        <div class="mt-8">
+          <a href="#booking" class="btn-outline-white">
+            <span x-text="lang==='th' ? 'จองเลย ›' : 'Claim Offer ›'"></span>
+          </a>
+        </div>
+      </div>
+      <!-- Right: large typographic accent -->
+      <div class="flex justify-center lg:justify-end">
+        <div class="text-center text-white select-none">
+          <div class="font-display leading-none" style="font-size: clamp(7rem, 14vw, 11rem); opacity: 0.18; font-weight: 300;">10%</div>
+          <div class="font-display text-2xl lg:text-3xl font-light opacity-35 -mt-2"
+               x-text="lang==='th' ? 'ส่วนลดพิเศษ' : 'DISCOUNT'"></div>
+          <div class="mt-5 w-12 h-px bg-white/20 mx-auto"></div>
+          <div class="mt-4 text-xs text-white/35 tracking-widest uppercase"
+               x-text="lang==='th' ? 'ลูกค้าใหม่เท่านั้น' : 'NEW GUESTS ONLY'"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ PRICING ══════════════════════ -->
+<section id="pricing" class="bg-cream py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-16 items-start">
+
+      <!-- Left: sticky heading -->
+      <div class="lg:col-span-1 lg:sticky lg:top-24">
+        <p class="section-label mb-4" x-text="lang==='th' ? 'ราคาบริการ' : 'PRICING'"></p>
+        <h2 class="font-display font-light leading-tight text-soil"
+            style="font-size: clamp(2.5rem, 4vw, 3.5rem);"
+            x-html="lang==='th'
+              ? 'ราคา<br><em>โปร่งใส</em><br>ไม่มีซ่อน'
+              : 'HONEST<br><em>TRANSPARENT</em><br>PRICING'">
+        </h2>
+        <p class="mt-4 text-stone-500 text-sm leading-relaxed"
+           x-text="lang==='th' ? '* ราคาเป็นบาท (THB) รวมค่าบริการแล้ว' : '* All prices in Thai Baht (THB). Service charge included.'">
+        </p>
+        <div class="mt-4 bg-sand/60 border-l-2 border-earth px-4 py-3 text-xs text-stone-600 leading-relaxed">
+          <p x-html="lang==='th'
+            ? '&#x25C6; <strong>สกินแคร์สปาเซ็ต</strong> 90 น. = ขัดผิว + อบสมุนไพร + นวดน้ำมันอโรมา'
+            : '&#x25C6; <strong>Skincare Spa Set</strong> 90 min = Body Scrub + Herbal Steam + Aroma Massage'">
+          </p>
+          <p class="mt-1.5" x-html="lang==='th'
+            ? '&#x25C6; <strong>คอมโบ 90 น.</strong> เช่น นวดเท้า+น้ำมัน ฿700 | นวดไทย+อโรมา ฿850'
+            : '&#x25C6; <strong>Combo 90-min</strong> e.g. Foot+Oil ฿700 &middot; Thai+Aroma ฿850 &middot; and more'">
+          </p>
+        </div>
+        <div class="mt-8">
+          <a href="#booking" class="btn-outline-dark">
+            <span x-text="lang==='th' ? 'จองเลย ›' : 'Book Now ›'"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: price table -->
+      <div class="lg:col-span-2">
+        <div class="bg-white shadow-sm border border-sand overflow-hidden">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b-2 border-earth/30">
+                <th class="text-left px-6 py-4 font-display text-base font-semibold text-soil"
+                    x-text="lang==='th' ? 'บริการ' : 'Treatment'"></th>
+                <th class="text-center px-4 py-4 section-label" x-text="lang==='th' ? '30 น.' : '30 MIN'"></th>
+                <th class="text-center px-4 py-4 section-label" x-text="lang==='th' ? '60 น.' : '60 MIN'"></th>
+                <th class="text-center px-4 py-4 section-label" x-text="lang==='th' ? '90 น.' : '90 MIN'"></th>
+                <th class="text-center px-6 py-4 section-label" x-text="lang==='th' ? '120 น.' : '120 MIN'"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <template x-for="(row, i) in pricing[lang]" :key="i">
+                <tr class="border-b border-sand hover:bg-sand/40 transition-colors">
+                  <td class="px-6 py-3.5 font-medium text-soil" x-text="row.name"></td>
+                  <td class="px-4 py-3.5 text-center text-stone-600" x-text="row.p30"></td>
+                  <td class="px-4 py-3.5 text-center text-stone-600" x-text="row.p60"></td>
+                  <td class="px-4 py-3.5 text-center text-stone-600" x-text="row.p90"></td>
+                  <td class="px-6 py-3.5 text-center text-stone-600" x-text="row.p120"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ REVIEWS ══════════════════════ -->
+<section id="reviews" class="bg-sand py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-14 gap-6">
+      <div>
+        <p class="section-label mb-4" x-text="lang==='th' ? 'รีวิวจากลูกค้า' : 'TESTIMONIALS'"></p>
+        <h2 class="font-display font-light text-soil leading-tight"
+            style="font-size: clamp(2.5rem, 4.5vw, 4rem);"
+            x-html="lang==='th'
+              ? 'ลูกค้า<br><em>พูดถึงเรา</em><br>อย่างไร'
+              : 'WHAT OUR<br><em>GUESTS</em><br>ARE SAYING'">
+        </h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="flex gap-0.5" aria-label="5 out of 5 stars">
+          <template x-for="n in 5">
+            <svg class="w-5 h-5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </template>
+        </div>
+        <div>
+          <div class="text-sm font-semibold text-soil">5.0</div>
+          <div class="text-xs text-stone-500">Google Reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <template x-for="r in reviews[lang]" :key="r.name">
+        <div class="bg-white p-8 shadow-sm hover:shadow-md transition-shadow">
+          <span class="quote-mark" aria-hidden="true">"</span>
+          <p class="text-stone-700 text-sm leading-relaxed" x-text="r.text"></p>
+          <div class="mt-6 flex items-center gap-3 pt-5 border-t border-sand">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-earth to-bark flex items-center justify-center text-white font-semibold text-sm flex-shrink-0"
+                 x-text="r.name.charAt(0)" aria-hidden="true"></div>
+            <div>
+              <p class="text-sm font-semibold text-soil" x-text="r.name"></p>
+              <p class="text-xs text-stone-400" x-text="r.date"></p>
+            </div>
+            <div class="ml-auto flex gap-0.5" aria-label="5 stars">
+              <template x-for="n in 5">
+                <svg class="w-3.5 h-3.5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </template>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+
+    <div class="mt-10 text-center">
+      <a href="https://maps.app.goo.gl/EVK6uR8nU3kJ3ETLA" target="_blank" rel="noopener"
+         class="btn-outline-dark">
+        <span x-text="lang==='th' ? 'ดูรีวิวทั้งหมดบน Google ›' : 'Read All Reviews on Google ›'"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FAQ ══════════════════════ -->
+<section class="bg-cream py-24 lg:py-32">
+  <div class="max-w-2xl mx-auto px-6 lg:px-8">
+
+    <div class="text-center mb-14">
+      <p class="section-label mb-4" x-text="lang==='th' ? 'ข้อมูลเพิ่มเติม' : 'GOOD TO KNOW'"></p>
+      <h2 class="font-display font-light text-soil leading-tight"
+          style="font-size: clamp(2.5rem, 4vw, 3.5rem);"
+          x-text="lang==='th' ? 'คำถามที่พบบ่อย' : 'Frequently Asked Questions'">
+      </h2>
+    </div>
+
+    <div x-data="{ open: null }">
+      <template x-for="(faq, i) in faqs[lang]" :key="i">
+        <div class="faq-item">
+          <button class="w-full flex items-center justify-between py-5 text-left"
+                  @click="open === i ? open = null : open = i"
+                  :aria-expanded="open === i">
+            <span class="text-sm font-semibold text-soil pr-6 leading-snug" x-text="faq.q"></span>
+            <svg class="faq-icon w-4 h-4 text-earth flex-shrink-0"
+                 :class="{ 'is-open': open === i }"
+                 fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div x-show="open === i"
+               x-transition:enter="transition ease-out duration-200"
+               x-transition:enter-start="opacity-0 -translate-y-1"
+               x-transition:enter-end="opacity-100 translate-y-0"
+               x-transition:leave="transition ease-in duration-150"
+               x-transition:leave-start="opacity-100"
+               x-transition:leave-end="opacity-0">
+            <p class="pb-5 text-sm text-stone-600 leading-relaxed pr-10" x-text="faq.a"></p>
+          </div>
+        </div>
+      </template>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ BOOKING ══════════════════════ -->
+<section id="booking" class="bg-sand py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Left: info -->
+      <div>
+        <p class="section-label mb-4" x-text="lang==='th' ? 'จองนัดหมาย' : 'RESERVATIONS'"></p>
+        <h2 class="font-display font-light text-soil leading-tight"
+            style="font-size: clamp(2.5rem, 4.5vw, 4rem);"
+            x-html="lang==='th'
+              ? 'จอง<br><em>นัดหมาย</em><br>ของคุณ'
+              : 'BOOK YOUR<br><em>SESSION</em><br>TODAY'">
+        </h2>
+        <p class="mt-6 text-stone-600 text-sm leading-relaxed max-w-sm"
+           x-text="lang==='th'
+             ? 'กรอกแบบฟอร์มหรือโทรหาเราโดยตรง เราจะยืนยันการจองภายใน 24 ชั่วโมง'
+             : 'Fill in the form or call us directly. We confirm bookings within 24 hours.'">
+        </p>
+        <div class="mt-8 space-y-4">
+          <!-- Hours -->
+          <div class="flex items-center gap-4 text-sm text-stone-600">
+            <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-bark flex-shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <span x-text="lang==='th' ? 'จันทร์–อาทิตย์: 10:00 – 22:00 น.' : 'Mon–Sun: 10:00 AM – 10:00 PM'"></span>
+          </div>
+          <!-- Address -->
+          <div class="flex items-center gap-4 text-sm text-stone-600">
+            <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-bark flex-shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+              </svg>
+            </div>
+            <span>[กรุณาใส่ที่อยู่ร้าน]</span>
+          </div>
+          <!-- Phone -->
+          <div class="flex items-center gap-4 text-sm text-stone-600">
+            <div class="w-10 h-10 rounded-full bg-cream flex items-center justify-center text-bark flex-shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+            </div>
+            <span>[กรุณาใส่เบอร์โทร]</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: booking form -->
+      <div class="bg-white shadow-sm border border-sand p-8 lg:p-10" x-data="bookingForm()">
+        <form @submit.prevent="submit" class="space-y-5" novalidate>
+          <div>
+            <label class="section-label block mb-2" x-text="lang==='th' ? 'ชื่อ–นามสกุล' : 'Full Name'"></label>
+            <input x-model="form.name" type="text" required autocomplete="name"
+                   :placeholder="lang==='th' ? 'กรอกชื่อของคุณ' : 'Your full name'"
+                   class="w-full border-b border-sand px-0 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-bark bg-transparent transition-colors">
+          </div>
+          <div>
+            <label class="section-label block mb-2" x-text="lang==='th' ? 'เบอร์โทร / Line ID' : 'Phone / Line ID'"></label>
+            <input x-model="form.phone" type="tel" required autocomplete="tel"
+                   :placeholder="lang==='th' ? 'เบอร์โทรหรือ Line ID' : 'Your phone or Line ID'"
+                   class="w-full border-b border-sand px-0 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-bark bg-transparent transition-colors">
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <label class="section-label block mb-2" x-text="lang==='th' ? 'วันที่' : 'Date'"></label>
+              <input x-model="form.date" type="date" required
+                     class="w-full border-b border-sand px-0 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-bark bg-transparent transition-colors">
+            </div>
+            <div>
+              <label class="section-label block mb-2" x-text="lang==='th' ? 'เวลา' : 'Time'"></label>
+              <select x-model="form.time"
+                      class="w-full border-b border-sand px-0 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-bark bg-transparent transition-colors">
+                <option value="">--</option>
+                <option>10:00</option><option>11:00</option><option>12:00</option>
+                <option>13:00</option><option>14:00</option><option>15:00</option>
+                <option>16:00</option><option>17:00</option><option>18:00</option>
+                <option>19:00</option><option>20:00</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="section-label block mb-2" x-text="lang==='th' ? 'บริการที่ต้องการ' : 'Treatment'"></label>
+            <select x-model="form.service"
+                    class="w-full border-b border-sand px-0 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-bark bg-transparent transition-colors">
+              <option value="" x-text="lang==='th' ? '-- เลือกบริการ --' : '-- Select treatment --'"></option>
+              <template x-for="s in services[lang]" :key="s.name">
+                <option :value="s.name" x-text="s.name"></option>
+              </template>
+            </select>
+          </div>
+          <div>
+            <label class="section-label block mb-2" x-text="lang==='th' ? 'ระยะเวลา' : 'Duration'"></label>
+            <div class="flex flex-wrap gap-4 py-1">
+              <label class="flex items-center gap-2 cursor-pointer text-sm text-stone-600">
+                <input type="radio" x-model="form.duration" value="30" class="accent-bark">
+                <span x-text="lang==='th' ? '30 นาที' : '30 min'"></span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-sm text-stone-600">
+                <input type="radio" x-model="form.duration" value="60" class="accent-bark">
+                <span x-text="lang==='th' ? '60 นาที' : '60 min'"></span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-sm text-stone-600">
+                <input type="radio" x-model="form.duration" value="90" class="accent-bark">
+                <span x-text="lang==='th' ? '90 นาที' : '90 min'"></span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-sm text-stone-600">
+                <input type="radio" x-model="form.duration" value="120" class="accent-bark">
+                <span x-text="lang==='th' ? '120 นาที' : '120 min'"></span>
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="section-label block mb-2" x-text="lang==='th' ? 'หมายเหตุ (ถ้ามี)' : 'Notes (optional)'"></label>
+            <textarea x-model="form.notes" rows="2"
+                      :placeholder="lang==='th' ? 'แพ้อะไรหรือต้องการพิเศษ' : 'Allergies, preferences...'"
+                      class="w-full border-b border-sand px-0 py-2.5 text-sm text-stone-800 focus:outline-none focus:border-bark bg-transparent resize-none transition-colors"></textarea>
+          </div>
+          <div class="pt-2">
+            <button type="submit" class="btn-solid-bark w-full justify-center py-4">
+              <span x-text="lang==='th' ? 'ส่งคำขอจอง ›' : 'Send Booking Request ›'"></span>
+            </button>
+          </div>
+          <div x-show="submitted" x-transition role="status"
+               class="text-center text-sm text-green-700 font-medium py-3 bg-green-50 border border-green-200">
+            <span x-text="lang==='th' ? '&#10003; ส่งเรียบร้อย! เราจะติดต่อกลับเร็วๆ นี้' : '&#10003; Received! We\'ll confirm shortly.'"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CONTACT ══════════════════════ -->
+<section id="contact" class="bg-cream py-24 lg:py-32">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="mb-14">
+      <p class="section-label mb-4" x-text="lang==='th' ? 'ติดต่อเรา' : 'CONTACT & LOCATION'"></p>
+      <h2 class="font-display font-light text-soil leading-tight"
+          style="font-size: clamp(2.5rem, 4vw, 3.5rem);"
+          x-html="lang==='th' ? 'หาเรา<em>เจอได้ที่นี่</em>' : 'FIND<br><em>US HERE</em>'">
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+      <!-- Address -->
+      <div class="bg-white p-7 shadow-sm border-t-2 border-earth hover:shadow-md transition-shadow">
+        <div class="w-8 h-8 text-bark mb-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+          </svg>
+        </div>
+        <div class="section-label mb-2" x-text="lang==='th' ? 'ที่อยู่' : 'ADDRESS'"></div>
+        <p class="text-stone-600 text-sm leading-relaxed">[กรุณาใส่ที่อยู่ร้าน]</p>
+        <a href="https://maps.app.goo.gl/EVK6uR8nU3kJ3ETLA" target="_blank" rel="noopener"
+           class="mt-3 inline-flex items-center gap-1 text-xs text-bark hover:text-soil font-semibold tracking-wider uppercase transition-colors"
+           x-text="lang==='th' ? 'ดู Google Maps ›' : 'View on Google Maps ›'"></a>
+      </div>
+      <!-- Contact -->
+      <div class="bg-white p-7 shadow-sm border-t-2 border-earth hover:shadow-md transition-shadow">
+        <div class="w-8 h-8 text-bark mb-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+        </div>
+        <div class="section-label mb-2" x-text="lang==='th' ? 'ติดต่อ' : 'CONTACT'"></div>
+        <a href="tel:+" class="text-stone-600 text-sm hover:text-bark transition-colors">[กรุณาใส่เบอร์โทร]</a>
+        <div class="mt-3 flex items-center gap-2 text-xs text-stone-500">
+          <!-- WhatsApp / Line icon -->
+          <svg class="w-4 h-4 text-green-500 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span>Line: [your-line-id]</span>
+        </div>
+      </div>
+      <!-- Hours -->
+      <div class="bg-white p-7 shadow-sm border-t-2 border-earth hover:shadow-md transition-shadow">
+        <div class="w-8 h-8 text-bark mb-4" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div class="section-label mb-2" x-text="lang==='th' ? 'เวลาทำการ' : 'OPENING HOURS'"></div>
+        <p class="text-stone-600 text-sm" x-text="lang==='th' ? 'จันทร์–อาทิตย์' : 'Monday – Sunday'"></p>
+        <p class="text-bark font-semibold text-lg font-display mt-1">10:00 – 22:00</p>
+        <p class="text-xs text-stone-400 mt-1" x-text="lang==='th' ? 'ไม่มีวันหยุด' : 'Open every day, no holidays'"></p>
+      </div>
+    </div>
+
+    <!-- Map -->
+    <div class="overflow-hidden shadow-md border border-sand">
+      <iframe src="https://maps.google.com/maps?q=13.7894079,100.5485573&hl=en&z=16&output=embed"
+              width="100%" height="380" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Relax Thai Massage 5 location on Google Maps">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer style="background: #3a2416;">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <svg class="w-6 h-6 text-earth flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22V14"/>
+            <path d="M12 14C10 10 5 10 4 12C5 17 9 18 12 18"/>
+            <path d="M12 14C14 10 19 10 20 12C19 17 15 18 12 18"/>
+            <path d="M12 14C12 14 9.5 8 12 3C14.5 8 12 14 12 14"/>
+          </svg>
+          <div>
+            <div class="font-display text-xl text-white">Relax Thai Massage 5</div>
+            <div class="text-xs text-earth tracking-[0.2em]">นวดเพื่อสุขภาพ</div>
+          </div>
+        </div>
+        <p class="text-white/50 text-xs leading-relaxed max-w-xs"
+           x-text="lang==='th'
+             ? 'นวดไทยแท้ โดยผู้เชี่ยวชาญมืออาชีพ เปิดทุกวัน 10:00–22:00 น.'
+             : 'Authentic Thai massage by skilled therapists. Open daily 10AM–10PM.'">
+        </p>
+        <div class="mt-5">
+          <a href="#booking" class="btn-outline-white text-xs">
+            <span x-text="lang==='th' ? 'จองนัด ›' : 'Book Now ›'"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Menu -->
+      <div>
+        <div class="section-label text-white/40 mb-5" x-text="lang==='th' ? 'เมนู' : 'MENU'"></div>
+        <div class="space-y-3">
+          <a href="#services" class="block text-xs text-white/60 hover:text-white transition-colors" x-text="lang==='th' ? 'บริการ' : 'Services'"></a>
+          <a href="#pricing"  class="block text-xs text-white/60 hover:text-white transition-colors" x-text="lang==='th' ? 'ราคา' : 'Pricing'"></a>
+          <a href="#reviews"  class="block text-xs text-white/60 hover:text-white transition-colors" x-text="lang==='th' ? 'รีวิว' : 'Reviews'"></a>
+          <a href="#about"    class="block text-xs text-white/60 hover:text-white transition-colors" x-text="lang==='th' ? 'เกี่ยวกับเรา' : 'About Us'"></a>
+          <a href="#contact"  class="block text-xs text-white/60 hover:text-white transition-colors" x-text="lang==='th' ? 'ติดต่อ' : 'Contact'"></a>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <div class="section-label text-white/40 mb-5" x-text="lang==='th' ? 'ข้อมูลร้าน' : 'INFO'"></div>
+        <div class="space-y-3 text-xs text-white/60">
+          <div class="flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-earth flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span x-text="lang==='th' ? 'จันทร์–อาทิตย์ 10:00–22:00' : 'Mon–Sun 10AM–10PM'"></span>
+          </div>
+          <div class="flex items-start gap-2">
+            <svg class="w-3.5 h-3.5 text-earth flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
+            <span>[กรุณาใส่ที่อยู่]</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-earth flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <span>[กรุณาใส่เบอร์โทร]</span>
+          </div>
+          <a href="https://maps.app.goo.gl/EVK6uR8nU3kJ3ETLA" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-1 text-earth hover:text-white transition-colors mt-1"
+             x-text="lang==='th' ? 'Google Maps ›' : 'Google Maps ›'"></a>
+        </div>
+        <!-- Controls -->
+        <div class="mt-6 flex items-center gap-3">
+          <button @click="lang=lang==='th'?'en':'th'"
+                  class="text-xs text-white/50 hover:text-white border border-white/20 px-3 py-1.5 tracking-wider transition-colors"
+                  :aria-label="lang==='th' ? 'Switch to English' : 'เปลี่ยนเป็นภาษาไทย'">
+            <span x-text="lang==='th'?'EN':'TH'"></span>
+          </button>
+          <button @click="darkMode=!darkMode"
+                  class="text-xs text-white/50 hover:text-white border border-white/20 px-3 py-1.5 tracking-wider transition-colors"
+                  :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'">
+            <span x-text="darkMode ? 'Light' : 'Dark'"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-8 text-center text-xs text-white/30">
+      &copy; <span x-text="new Date().getFullYear()"></span> Relax Thai Massage 5. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════ ALPINE DATA ══════════════════════ -->
+<script>
+  function site() {
+    return {
+      lang: 'th',
+      darkMode: false,
+
+      services: {
+        th: [
+          { name: 'นวดไทย',                    duration: '60 / 90 / 120 นาที',      photo: '/images/thai_massage.png' },
+          { name: 'นวดเท้า',                   duration: '30 / 60 / 90 / 120 นาที', photo: '/images/foot_massage.png' },
+          { name: 'นวดน้ำมัน',                 duration: '60 / 90 / 120 นาที',      photo: '/images/oil_massage.jpg' },
+          { name: 'นวดน้ำมันอโรมา',            duration: '60 / 90 / 120 นาที',      photo: '/images/aroma_massage.png' },
+          { name: 'นวดน้ำมันอโลเวร่า',         duration: '60 / 90 / 120 นาที',      photo: '/images/interior-1.jpg' },
+          { name: 'นวดน้ำมันร้อน',             duration: '60 / 90 / 120 นาที',      photo: '/images/interior-4.jpg' },
+          { name: 'นวดไทยรีดเส้น (Thai Balm)', duration: '60 / 90 / 120 นาที',      photo: '/images/interior-1.jpg' },
+          { name: 'นวดประคบสมุนไพร',           duration: '90 / 120 นาที',           photo: '/images/interior-4.jpg' },
+          { name: 'นวดแก้อาการ',               duration: '90 นาที',                 photo: '/images/interior-1.jpg' },
+          { name: 'นวดหลัง+หัว+คอ+บ่า',       duration: '60 / 90 / 120 นาที',      photo: '/images/interior-4.jpg' },
+          { name: 'สกินแคร์สปาเซ็ต',           duration: '90 นาที',                 photo: '/images/interior-4.jpg' },
+        ],
+        en: [
+          { name: 'Thai Massage',               duration: '60 / 90 / 120 min',      photo: '/images/thai_massage.png' },
+          { name: 'Foot Massage',               duration: '30 / 60 / 90 / 120 min', photo: '/images/foot_massage.png' },
+          { name: 'Oil Massage',                duration: '60 / 90 / 120 min',      photo: '/images/oil_massage.jpg' },
+          { name: 'Aroma Massage',              duration: '60 / 90 / 120 min',      photo: '/images/aroma_massage.png' },
+          { name: 'Aloe Vera Oil Massage',      duration: '60 / 90 / 120 min',      photo: '/images/interior-1.jpg' },
+          { name: 'Hot Oil Massage',            duration: '60 / 90 / 120 min',      photo: '/images/interior-4.jpg' },
+          { name: 'Thai Balm (Deep Tissue)',    duration: '60 / 90 / 120 min',      photo: '/images/interior-1.jpg' },
+          { name: 'Herbal Compress Massage',    duration: '90 / 120 min',           photo: '/images/interior-4.jpg' },
+          { name: 'Remedial Massage',           duration: '90 min',                 photo: '/images/interior-1.jpg' },
+          { name: 'Back + Head + Neck + Shoulder', duration: '60 / 90 / 120 min',  photo: '/images/interior-4.jpg' },
+          { name: 'Skincare Spa Set',           duration: '90 min',                 photo: '/images/interior-4.jpg' },
+        ],
+      },
+
+      pricing: {
+        th: [
+          { name: 'นวดไทย',              p30: '—',      p60: '350 ฿',  p90: '530 ฿',   p120: '700 ฿'   },
+          { name: 'นวดเท้า',            p30: '200 ฿',  p60: '300 ฿',  p90: '450 ฿',   p120: '600 ฿'   },
+          { name: 'นวดน้ำมัน',          p30: '—',      p60: '500 ฿',  p90: '750 ฿',   p120: '1,000 ฿' },
+          { name: 'นวดน้ำมันอโรมา',     p30: '—',      p60: '600 ฿',  p90: '900 ฿',   p120: '1,200 ฿' },
+          { name: 'นวดน้ำมันอโลเวร่า',  p30: '—',      p60: '700 ฿',  p90: '1,000 ฿', p120: '1,400 ฿' },
+          { name: 'นวดน้ำมันร้อน',      p30: '—',      p60: '800 ฿',  p90: '1,200 ฿', p120: '1,600 ฿' },
+          { name: 'นวดไทยรีดเส้น',      p30: '—',      p60: '500 ฿',  p90: '750 ฿',   p120: '1,000 ฿' },
+          { name: 'นวดประคบสมุนไพร',    p30: '—',      p60: '—',      p90: '900 ฿',   p120: '1,200 ฿' },
+          { name: 'นวดแก้อาการ',        p30: '—',      p60: '—',      p90: '900 ฿',   p120: '—'       },
+          { name: 'นวดหลัง+หัว+คอ+บ่า', p30: '—',     p60: '400 ฿',  p90: '600 ฿',   p120: '800 ฿'   },
+          { name: 'สกินแคร์สปาเซ็ต ✦', p30: '—',      p60: '—',      p90: '1,450 ฿', p120: '—'       },
+        ],
+        en: [
+          { name: 'Thai Massage',                  p30: '—',     p60: '฿350',  p90: '฿530',   p120: '฿700'   },
+          { name: 'Foot Massage',                  p30: '฿200',  p60: '฿300',  p90: '฿450',   p120: '฿600'   },
+          { name: 'Oil Massage',                   p30: '—',     p60: '฿500',  p90: '฿750',   p120: '฿1,000' },
+          { name: 'Aroma Massage',                 p30: '—',     p60: '฿600',  p90: '฿900',   p120: '฿1,200' },
+          { name: 'Aloe Vera Oil',                 p30: '—',     p60: '฿700',  p90: '฿1,000', p120: '฿1,400' },
+          { name: 'Hot Oil Massage',               p30: '—',     p60: '฿800',  p90: '฿1,200', p120: '฿1,600' },
+          { name: 'Thai Balm (Deep Tissue)',       p30: '—',     p60: '฿500',  p90: '฿750',   p120: '฿1,000' },
+          { name: 'Herbal Compress',               p30: '—',     p60: '—',     p90: '฿900',   p120: '฿1,200' },
+          { name: 'Remedial Massage',              p30: '—',     p60: '—',     p90: '฿900',   p120: '—'      },
+          { name: 'Back + Head + Neck + Shoulder', p30: '—',     p60: '฿400',  p90: '฿600',   p120: '฿800'   },
+          { name: 'Skincare Spa Set ✦',            p30: '—',     p60: '—',     p90: '฿1,450', p120: '—'      },
+        ],
+      },
+
+      reviews: {
+        th: [
+          { name: 'Somchai T.', text: 'นวดดีมากครับ นักนวดมืออาชีพ บรรยากาศร้านสวยและสงบ จะกลับมาอีกแน่นอน', date: 'มีนาคม 2025' },
+          { name: 'Malee P.',   text: 'ชอบมากค่ะ นวดหนักพอดี ไม่เจ็บ แต่หายปวดจริงๆ ราคาก็ไม่แพงเลย ประทับใจมากค่ะ', date: 'กุมภาพันธ์ 2025' },
+          { name: 'Wanchai R.', text: 'ใช้บริการมาหลายครั้งแล้ว ประทับใจทุกครั้ง เจ้าหน้าที่ดูแลดี สถานที่สะอาด', date: 'มกราคม 2025' },
+        ],
+        en: [
+          { name: 'James K.',  text: "Absolutely the best Thai massage I've had in Bangkok. Skilled therapists, peaceful atmosphere. Highly recommend!", date: 'March 2025' },
+          { name: 'Sarah M.',  text: "Amazing experience. The aromatherapy massage was divine — I left feeling completely renewed. Will definitely be back!", date: 'February 2025' },
+          { name: 'David L.',  text: "Excellent value, professional staff, and such a calm environment. My go-to place whenever I'm in the area.", date: 'January 2025' },
+        ],
+      },
+
+      faqs: {
+        th: [
+          {
+            q: 'ต้องจองล่วงหน้าหรือเปล่า?',
+            a: 'ไม่จำเป็นครับ/ค่ะ เดินเข้ามาได้เลย แต่แนะนำให้จองล่วงหน้าในช่วงวันหยุดหรือช่วงเย็น เพื่อจะได้นักนวดและเวลาที่ต้องการ'
+          },
+          {
+            q: 'ควรแต่งตัวอย่างไรมานวด?',
+            a: 'ทางร้านมีชุดสำหรับนวดไทยให้บริการฟรี สำหรับนวดน้ำมันแนะนำให้ใส่ชุดที่สบายและไม่เป็นอะไรถ้าเปื้อน'
+          },
+          {
+            q: 'ควรมาก่อนนัดกี่นาที?',
+            a: 'ควรมาก่อนอย่างน้อย 10 นาที เพื่อให้มีเวลาเตรียมตัว เปลี่ยนชุด และผ่อนคลายก่อนเริ่มนวด'
+          },
+          {
+            q: 'มีบริการสำหรับคู่รักหรือเปล่า?',
+            a: 'มีค่ะ สามารถจองนวดพร้อมกันสองคนได้ เหมาะสำหรับคู่รักหรือเพื่อน กรุณาแจ้งเมื่อทำการจอง'
+          },
+          {
+            q: 'รับบัตรเครดิตหรือโอนเงินได้ไหม?',
+            a: 'รับทั้งเงินสด บัตรเครดิต และ QR Code โอนเงิน PromptPay สะดวกทุกช่องทาง'
+          },
+        ],
+        en: [
+          {
+            q: 'Do I need to book in advance?',
+            a: 'Walk-ins are always welcome! However, we recommend booking ahead on weekends and evenings to secure your preferred therapist and time slot.'
+          },
+          {
+            q: 'What should I wear?',
+            a: "We provide loose, comfortable clothing for Thai massage at no charge. For oil massages, just wear something you're comfortable in — we'll take care of the rest."
+          },
+          {
+            q: 'How early should I arrive?',
+            a: 'Please arrive 10 minutes before your appointment. This gives you time to change, settle in, and relax before your session begins.'
+          },
+          {
+            q: 'Do you offer couples treatments?',
+            a: 'Yes! You can book side-by-side sessions for two people at the same time — perfect for couples or friends. Just let us know when booking.'
+          },
+          {
+            q: 'What payment methods do you accept?',
+            a: 'We accept cash, credit cards, and QR Code transfers (PromptPay). Any method works perfectly for us.'
+          },
+        ],
+      },
+    }
+  }
+
+  function bookingForm() {
+    return {
+      form: { name: '', phone: '', date: '', time: '', service: '', duration: '60', notes: '' },
+      submitted: false,
+      submit() {
+        const booking = {
+          id: Date.now(),
+          ...this.form,
+          submittedAt: new Date().toISOString(),
+          status: 'pending',
+        }
+        const existing = JSON.parse(localStorage.getItem('rtm_bookings') || '[]')
+        existing.push(booking)
+        localStorage.setItem('rtm_bookings', JSON.stringify(existing))
+        this.submitted = true
+        this.form = { name: '', phone: '', date: '', time: '', service: '', duration: '60', notes: '' }
+        setTimeout(() => { this.submitted = false }, 5000)
+      }
+    }
+  }
+</script>
+</body>
+</html>
