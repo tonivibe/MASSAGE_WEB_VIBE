@@ -48,6 +48,13 @@
     .dark .text-stone-500   { color: #a88040 !important; }
     .dark .border-sand      { border-color: #3a2c1e !important; }
     .dark .border-stone-200 { border-color: #3a2c1e !important; }
+    .dark .text-stone-800   { color: #ede0c8 !important; }
+    .dark input, .dark select, .dark textarea {
+      color: #ede0c8 !important;
+      border-color: #3a2c1e !important;
+    }
+    .dark input::placeholder, .dark textarea::placeholder { color: #7a6040 !important; }
+    .dark select option { background: #252018; color: #ede0c8; }
 
     /* ── Hero ── */
     .hero-bg {
@@ -350,7 +357,7 @@
             </a>
           </div>
           <!-- Real interior photo -->
-          <img src="/images/messageImage_1777656221351.jpg"
+          <img src="./images/messageImage_1777656221351.jpg"
                alt="Relax Thai Massage 5 — foot massage area with reclining chairs"
                class="w-full h-full object-cover shadow-xl">
         </div>
@@ -976,30 +983,30 @@
 
       services: {
         th: [
-          { name: 'นวดไทย',                    duration: '60 / 90 / 120 นาที',      photo: '/images/thai_massage.png' },
-          { name: 'นวดเท้า',                   duration: '30 / 60 / 90 / 120 นาที', photo: '/images/foot_massage.png' },
-          { name: 'นวดน้ำมัน',                 duration: '60 / 90 / 120 นาที',      photo: '/images/oil_massage.jpg' },
-          { name: 'นวดน้ำมันอโรมา',            duration: '60 / 90 / 120 นาที',      photo: '/images/aroma_massage.png' },
-          { name: 'นวดน้ำมันอโลเวร่า',         duration: '60 / 90 / 120 นาที',      photo: '/images/interior-1.jpg' },
-          { name: 'นวดน้ำมันร้อน',             duration: '60 / 90 / 120 นาที',      photo: '/images/interior-4.jpg' },
-          { name: 'นวดไทยรีดเส้น (Thai Balm)', duration: '60 / 90 / 120 นาที',      photo: '/images/interior-1.jpg' },
-          { name: 'นวดประคบสมุนไพร',           duration: '90 / 120 นาที',           photo: '/images/interior-4.jpg' },
-          { name: 'นวดแก้อาการ',               duration: '90 นาที',                 photo: '/images/interior-1.jpg' },
-          { name: 'นวดหลัง+หัว+คอ+บ่า',       duration: '60 / 90 / 120 นาที',      photo: '/images/interior-4.jpg' },
-          { name: 'สกินแคร์สปาเซ็ต',           duration: '90 นาที',                 photo: '/images/interior-4.jpg' },
+          { name: 'นวดไทย',                    duration: '60 / 90 / 120 นาที',      photo: './images/thai_massage.png' },
+          { name: 'นวดเท้า',                   duration: '30 / 60 / 90 / 120 นาที', photo: './images/foot_massage.png' },
+          { name: 'นวดน้ำมัน',                 duration: '60 / 90 / 120 นาที',      photo: './images/oil_massage.jpg' },
+          { name: 'นวดน้ำมันอโรมา',            duration: '60 / 90 / 120 นาที',      photo: './images/aroma_massage.png' },
+          { name: 'นวดน้ำมันอโลเวร่า',         duration: '60 / 90 / 120 นาที',      photo: './images/aloevera_massage.png' },
+          { name: 'นวดน้ำมันร้อน',             duration: '60 / 90 / 120 นาที',      photo: './images/oil_massage.jpg' },
+          { name: 'นวดไทยรีดเส้น (Thai Balm)', duration: '60 / 90 / 120 นาที',      photo: './images/thai_balm_massage.png' },
+          { name: 'นวดประคบสมุนไพร',           duration: '90 / 120 นาที',           photo: './images/herbal_massage.png' },
+          { name: 'นวดแก้อาการ',               duration: '90 นาที',                 photo: './images/thai_massage.png' },
+          { name: 'นวดหลัง+หัว+คอ+บ่า',       duration: '60 / 90 / 120 นาที',      photo: './images/head_massage.png' },
+          { name: 'สกินแคร์สปาเซ็ต',           duration: '90 นาที',                 photo: './images/messageImage_1777656221351.jpg' },
         ],
         en: [
-          { name: 'Thai Massage',               duration: '60 / 90 / 120 min',      photo: '/images/thai_massage.png' },
-          { name: 'Foot Massage',               duration: '30 / 60 / 90 / 120 min', photo: '/images/foot_massage.png' },
-          { name: 'Oil Massage',                duration: '60 / 90 / 120 min',      photo: '/images/oil_massage.jpg' },
-          { name: 'Aroma Massage',              duration: '60 / 90 / 120 min',      photo: '/images/aroma_massage.png' },
-          { name: 'Aloe Vera Oil Massage',      duration: '60 / 90 / 120 min',      photo: '/images/interior-1.jpg' },
-          { name: 'Hot Oil Massage',            duration: '60 / 90 / 120 min',      photo: '/images/interior-4.jpg' },
-          { name: 'Thai Balm (Deep Tissue)',    duration: '60 / 90 / 120 min',      photo: '/images/interior-1.jpg' },
-          { name: 'Herbal Compress Massage',    duration: '90 / 120 min',           photo: '/images/interior-4.jpg' },
-          { name: 'Remedial Massage',           duration: '90 min',                 photo: '/images/interior-1.jpg' },
-          { name: 'Back + Head + Neck + Shoulder', duration: '60 / 90 / 120 min',  photo: '/images/interior-4.jpg' },
-          { name: 'Skincare Spa Set',           duration: '90 min',                 photo: '/images/interior-4.jpg' },
+          { name: 'Thai Massage',               duration: '60 / 90 / 120 min',      photo: './images/thai_massage.png' },
+          { name: 'Foot Massage',               duration: '30 / 60 / 90 / 120 min', photo: './images/foot_massage.png' },
+          { name: 'Oil Massage',                duration: '60 / 90 / 120 min',      photo: './images/oil_massage.jpg' },
+          { name: 'Aroma Massage',              duration: '60 / 90 / 120 min',      photo: './images/aroma_massage.png' },
+          { name: 'Aloe Vera Oil Massage',      duration: '60 / 90 / 120 min',      photo: './images/aloevera_massage.png' },
+          { name: 'Hot Oil Massage',            duration: '60 / 90 / 120 min',      photo: './images/oil_massage.jpg' },
+          { name: 'Thai Balm (Deep Tissue)',    duration: '60 / 90 / 120 min',      photo: './images/thai_balm_massage.png' },
+          { name: 'Herbal Compress Massage',    duration: '90 / 120 min',           photo: './images/herbal_massage.png' },
+          { name: 'Remedial Massage',           duration: '90 min',                 photo: './images/thai_massage.png' },
+          { name: 'Back + Head + Neck + Shoulder', duration: '60 / 90 / 120 min',  photo: './images/head_massage.png' },
+          { name: 'Skincare Spa Set',           duration: '90 min',                 photo: './images/messageImage_1777656221351.jpg' },
         ],
       },
 
